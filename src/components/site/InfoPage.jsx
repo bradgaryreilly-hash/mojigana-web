@@ -48,7 +48,7 @@ const InfoPage = ({ pageKey, isDark }) => {
         {page.title}
       </h1>
       <div className="mt-6 space-y-4">
-        {page.paragraphs.map((text) => (
+        {(page.intro || page.paragraphs || []).map((text) => (
           <p
             key={text}
             className={`text-[15px] leading-relaxed ${
@@ -59,6 +59,29 @@ const InfoPage = ({ pageKey, isDark }) => {
           </p>
         ))}
       </div>
+      {page.sections?.map((section) => (
+        <section key={section.heading} className="mt-8">
+          <h2
+            className={`text-lg font-black tracking-tight ${
+              isDark ? 'text-slate-100' : 'text-slate-800'
+            }`}
+          >
+            {section.heading}
+          </h2>
+          <div className="mt-3 space-y-4">
+            {section.paragraphs.map((text) => (
+              <p
+                key={text}
+                className={`text-[15px] leading-relaxed ${
+                  isDark ? 'text-slate-300' : 'text-slate-600'
+                }`}
+              >
+                <RichText text={text} isDark={isDark} />
+              </p>
+            ))}
+          </div>
+        </section>
+      ))}
     </article>
   );
 };

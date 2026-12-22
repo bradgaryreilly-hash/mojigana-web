@@ -4,7 +4,12 @@ import SiteChrome from './components/site/SiteChrome';
 import NewsHome from './components/site/NewsHome';
 import InfoPage from './components/site/InfoPage';
 import { useSiteTheme } from './hooks/useSiteTheme';
-import { descriptionForPath, pagePath, titleForPath } from './lib/sitePaths';
+import {
+  descriptionForPath,
+  keywordsForPath,
+  pagePath,
+  titleForPath,
+} from './lib/sitePaths';
 
 const INFO_PAGE_KEYS = {
   '/about': 'about',
@@ -51,6 +56,8 @@ const Root = () => {
     document.title = titleForPath(path);
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', descriptionForPath(path));
+    const keywords = document.querySelector('meta[name="keywords"]');
+    if (keywords) keywords.setAttribute('content', keywordsForPath(path));
   }, [path]);
 
   if (path === '/flashcards') return <App />;

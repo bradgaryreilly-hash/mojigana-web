@@ -52,6 +52,17 @@ export function titleForPath(path) {
   return 'MojiGana';
 }
 
+export function keywordsForPath(path) {
+  if (path === '/flashcards') {
+    return 'hiragana practice, katakana practice, hiragana flashcards, katakana flashcards, free kana quiz, learn hiragana and katakana, Japanese numbers flashcards';
+  }
+  if (path === '/about') {
+    return 'MojiGana, hiragana flashcards, katakana flashcards, free kana practice';
+  }
+  if (path === '/contact' || path === '/privacy') return 'MojiGana';
+  return 'hiragana, katakana, hiragana and katakana, flashcards, free flashcards, hiragana practice, katakana practice, learn hiragana, learn katakana, kana study, Japanese flashcards';
+}
+
 export function descriptionForPath(path) {
   if (path === '/') {
     return 'Free customizable hiragana and katakana flashcards. Practice the characters you choose, including Japanese numbers, in your browser. No account.';
@@ -63,6 +74,8 @@ export function descriptionForPath(path) {
     return 'About MojiGana, free hiragana and katakana flashcards you can practice in the browser.';
   }
   if (path === '/contact') return 'Contact MojiGana.';
-  if (path === '/privacy') return 'How MojiGana handles information when you use this website.';
+  if (path === '/privacy') {
+    return 'How MojiGana handles information on the website and in the iOS and Android apps.';
+  }
   return 'Free hiragana and katakana flashcards from MojiGana.';
 }
