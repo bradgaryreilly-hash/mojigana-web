@@ -26,8 +26,9 @@ export const SITE_INFO_PAGES = {
   privacy: {
     title: 'Privacy policy',
     intro: [
-      'Last updated: December 22, 2026.',
+      'Last updated: December 23, 2026.',
       'This privacy policy explains how MojiGana handles information when you use the MojiGana website, the MojiGana iOS app, and the MojiGana Android app. The website stays ad-free. The iOS and Android apps show ads through Google AdMob.',
+      'These practices also apply if you use MojiGana from the European Economic Area, the United Kingdom, or Switzerland. Use of MojiGana is also subject to our terms of service: https://www.mojigana.com/terms',
     ],
     sections: [
       {
@@ -87,6 +88,7 @@ export const SITE_INFO_PAGES = {
         heading: 'How we use information',
         paragraphs: [
           'On-device study data is used only to run MojiGana and remember your settings and progress. It stays on the device and is not sent to external libraries. Website technical data is processed by the providers named above so the site can be delivered. Advertising data is used by Google AdMob to show, measure, and protect ads in the iOS and Android apps.',
+          'Where EU or UK data-protection law applies, we use on-device study data to provide the study features you request. We and Google use advertising data to show ads, measure ads, and prevent fraud. Where the law requires consent for advertising cookies, local storage, or personalized ads, the apps ask for that consent before those uses.',
         ],
       },
       {
@@ -100,6 +102,14 @@ export const SITE_INFO_PAGES = {
         paragraphs: [
           'On-device study data is kept until you delete it. On the website, you can clear site data or storage for mojigana.com in your browser. In the iOS or Android app, you can delete the app or clear the app’s storage in your device settings. That resets progress and settings stored by MojiGana on that device.',
           'Advertising data collected by AdMob is retained by Google according to Google’s retention practices. You can reset your advertising identifier in your device settings. To ask a privacy question or request help with deletion of information we control, email contact@mojigana.com.',
+        ],
+      },
+      {
+        heading: 'Your rights in the EEA, UK, and Switzerland',
+        paragraphs: [
+          'If you are in the European Economic Area, the United Kingdom, or Switzerland, you may have the right to access, correct, delete, or restrict personal data, to object to certain processing, and to receive a copy of personal data you provided. You may also withdraw advertising consent at any time through the privacy options in the app, where that control is offered, or through your device settings.',
+          'Study progress stays on your device, so you can delete it by clearing app or site data or uninstalling the app. For advertising data held by Google, you can use your device ad settings and Google’s privacy tools. To make a privacy request to Mojigana Studio, email contact@mojigana.com. You may also lodge a complaint with your local data-protection authority.',
+          'Mojigana Studio is based in Canada. Google may process advertising data in other countries, including the United States, under Google’s own safeguards and privacy policy.',
         ],
       },
       {
@@ -122,6 +132,64 @@ export const SITE_INFO_PAGES = {
       },
     ],
   },
+  terms: {
+    title: 'Terms of service',
+    intro: [
+      'Last updated: December 23, 2026.',
+      'These terms apply to the MojiGana website and the MojiGana iOS and Android apps. By using MojiGana, you agree to these terms.',
+    ],
+    sections: [
+      {
+        heading: 'Who we are',
+        paragraphs: [
+          'MojiGana is operated by Mojigana Studio, 552 Clark Rd, Ste 4101009, Coquitlam, BC, V3J 3X5, Canada. For questions about these terms, email contact@mojigana.com.',
+        ],
+      },
+      {
+        heading: 'The service',
+        paragraphs: [
+          'MojiGana is a study tool for hiragana, katakana, and Japanese numbers. You can use it without creating an account. Study progress stays on your device.',
+          'The website is free and does not show ads. The iOS and Android apps are free and show ads through Google AdMob. Ads are part of how the mobile apps are provided.',
+        ],
+      },
+      {
+        heading: 'Acceptable use',
+        paragraphs: [
+          'Use MojiGana for personal study. Do not misuse the website or apps, interfere with their operation, or use them in a way that breaks applicable law.',
+        ],
+      },
+      {
+        heading: 'Ads and third-party services',
+        paragraphs: [
+          'Ads in the mobile apps are provided by Google AdMob and may link to third-party sites or apps. Mojigana Studio does not control those third-party sites. Your use of ads and third-party services is also subject to Google’s terms and privacy policy: https://policies.google.com/privacy',
+        ],
+      },
+      {
+        heading: 'Privacy',
+        paragraphs: [
+          'How MojiGana handles information is described in the privacy policy: https://www.mojigana.com/privacy',
+        ],
+      },
+      {
+        heading: 'Availability',
+        paragraphs: [
+          'MojiGana is provided as a study aid. We may update, pause, or discontinue features. The website and apps are provided as available, without a guarantee that they will always be uninterrupted or error-free.',
+        ],
+      },
+      {
+        heading: 'Changes',
+        paragraphs: [
+          'If we change these terms, we will update this page and the date at the top. Continued use of MojiGana after a change means you accept the updated terms.',
+        ],
+      },
+      {
+        heading: 'Contact',
+        paragraphs: [
+          'Mojigana Studio, 552 Clark Rd, Ste 4101009, Coquitlam, BC, V3J 3X5, Canada. Email: contact@mojigana.com.',
+        ],
+      },
+    ],
+  },
 };
 
-export const SITE_INFO_ORDER = ['about', 'contact', 'privacy'];
+export const SITE_INFO_ORDER = ['about', 'contact', 'privacy', 'terms'];

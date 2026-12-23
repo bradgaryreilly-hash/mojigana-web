@@ -7,6 +7,7 @@ const FOOTER_NAV = [
   SITE_PAGES.about,
   SITE_PAGES.contact,
   SITE_PAGES.privacy,
+  SITE_PAGES.terms,
 ];
 
 const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
@@ -71,7 +72,7 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
         <footer className={`px-3 sm:px-4 py-4 ${headerBg}`}>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5"
-            aria-label="Home, about, contact, and privacy"
+            aria-label="Home, about, contact, privacy, and terms"
           >
             {FOOTER_NAV.map((item) => {
               const active = path === item.path;

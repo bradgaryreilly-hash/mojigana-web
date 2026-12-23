@@ -15,6 +15,7 @@ const INFO_PAGE_KEYS = {
   '/about': 'about',
   '/contact': 'contact',
   '/privacy': 'privacy',
+  '/terms': 'terms',
 };
 
 const MissingPage = ({ isDark }) => (

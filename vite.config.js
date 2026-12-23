@@ -94,7 +94,7 @@ function inlineIifeBundle() {
  * Keep folder names in sync with STATIC_ROUTE_DIRS in src/lib/sitePaths.js.
  */
 async function copyRouteHtml(outDir, html) {
-  const routes = ['flashcards', 'about', 'contact', 'privacy']
+  const routes = ['flashcards', 'about', 'contact', 'privacy', 'terms']
   for (const route of routes) {
     const dir = path.join(outDir, route)
     await fs.mkdir(dir, { recursive: true })
