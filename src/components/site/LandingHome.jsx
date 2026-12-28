@@ -1,44 +1,7 @@
-import { NEWS_POSTS } from '../../data/news';
 import { ANDROID_APP } from '../../data/androidApp';
-import { labelForHref } from '../../lib/linkLabels';
 import PlayStoreLink from './PlayStoreLink';
 import PhoneShot from './PhoneShot';
 import RhythmVideo from './RhythmVideo';
-
-const TOKEN =
-  /(https?:\/\/[^\s]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
-
-function paragraphWithLinks(text, isDark) {
-  const linkClass = `underline underline-offset-2 ${
-    isDark ? 'text-[#7cff6b]' : 'text-[#0f8a32]'
-  }`;
-  const nodes = [];
-  let last = 0;
-  let index = 0;
-  for (const match of text.matchAll(TOKEN)) {
-    const start = match.index ?? 0;
-    if (start > last) nodes.push(text.slice(last, start));
-    const raw = match[0];
-    const token = raw.replace(/[.,;:)]+$/, '') || raw;
-    const trailing = raw.slice(token.length);
-    const isEmail = token.includes('@') && !token.startsWith('http');
-    nodes.push(
-      <a
-        key={`${token}-${index}`}
-        href={isEmail ? `mailto:${token}` : token}
-        className={linkClass}
-        {...(isEmail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-      >
-        {isEmail ? token : labelForHref(token)}
-      </a>,
-    );
-    if (trailing) nodes.push(trailing);
-    last = start + raw.length;
-    index += 1;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-}
 
 const COURSE_STEPS = [
   'Start with hiragana or katakana',
@@ -297,7 +260,7 @@ const LandingHome = ({ isDark }) => {
 
       <section
         aria-labelledby="app-details-heading"
-        className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6"
+        className="mx-auto w-full max-w-6xl px-4 py-10 pb-16 sm:px-6"
       >
         <h2
           id="app-details-heading"
@@ -328,44 +291,6 @@ const LandingHome = ({ isDark }) => {
             {ANDROID_APP.updatedOn}.
           </p>
         </div>
-      </section>
-
-      <section
-        aria-labelledby="news-heading"
-        className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6"
-      >
-        <h2
-          id="news-heading"
-          className={`text-xs font-black uppercase tracking-[0.22em] ${muted}`}
-        >
-          News
-        </h2>
-        {NEWS_POSTS.length === 0 ? (
-          <p className={`mt-4 text-sm ${muted}`}>No updates yet.</p>
-        ) : (
-          <div className="mt-5 grid gap-4 lg:grid-cols-3">
-            {NEWS_POSTS.map((post) => (
-              <article
-                key={`${post.date}-${post.title}`}
-                className={`rounded-3xl border px-5 py-5 ${card}`}
-              >
-                <p className={`text-[11px] font-bold uppercase tracking-wide ${accent}`}>
-                  {post.date}
-                </p>
-                <h3 className={`mt-2 text-xl font-black tracking-tight ${heading}`}>
-                  {post.title}
-                </h3>
-                <div className="mt-3 space-y-3">
-                  {post.paragraphs.map((text) => (
-                    <p key={text} className={`text-[15px] leading-relaxed ${body}`}>
-                      {paragraphWithLinks(text, isDark)}
-                    </p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
       </section>
     </div>
   );
