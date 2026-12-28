@@ -128,6 +128,44 @@ const LandingHome = ({ isDark }) => {
       </section>
 
       <section
+        aria-labelledby="learn-kana-heading"
+        className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6"
+      >
+        <div className={`rounded-3xl border px-5 py-6 sm:px-8 sm:py-8 ${card}`}>
+          <p className={`text-xs font-black uppercase tracking-[0.22em] ${accent}`}>
+            Learn kana
+          </p>
+          <h2
+            id="learn-kana-heading"
+            className={`mt-3 text-2xl font-black tracking-tight sm:text-3xl ${heading}`}
+          >
+            Charts and a short guide
+          </h2>
+          <p className={`mt-3 max-w-2xl text-base leading-relaxed ${body}`}>
+            Reference every hiragana and katakana syllable with romaji, then
+            practice with free browser flashcards or the Android app.
+          </p>
+          <ul className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+            {[
+              { href: '/hiragana-chart', label: 'Hiragana chart' },
+              { href: '/katakana-chart', label: 'Katakana chart' },
+              { href: '/learn-kana', label: 'Beginner guide' },
+              { href: '/flashcards', label: 'Free flashcards' },
+            ].map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={`inline-flex rounded-full border px-4 py-2.5 text-sm font-bold transition-colors ${secondaryBtn}`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
         id="features"
         aria-labelledby="features-heading"
         className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-6 sm:px-6 sm:py-8"

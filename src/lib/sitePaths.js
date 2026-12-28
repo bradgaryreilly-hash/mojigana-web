@@ -5,11 +5,29 @@ export const STATIC_ROUTE_DIRS = [
   'contact',
   'privacy',
   'terms',
+  'hiragana-chart',
+  'katakana-chart',
+  'learn-kana',
 ];
 
 export const SITE_PAGES = {
   home: { path: '/', label: 'Home', title: 'Mojigana' },
   flashcards: { path: '/flashcards', label: 'Flashcards', title: 'Mojigana' },
+  hiraganaChart: {
+    path: '/hiragana-chart',
+    label: 'Hiragana chart',
+    title: 'Hiragana chart',
+  },
+  katakanaChart: {
+    path: '/katakana-chart',
+    label: 'Katakana chart',
+    title: 'Katakana chart',
+  },
+  learnKana: {
+    path: '/learn-kana',
+    label: 'Learn kana',
+    title: 'Learn hiragana & katakana',
+  },
   about: { path: '/about', label: 'About', title: 'About MojiGana' },
   contact: { path: '/contact', label: 'Contact', title: 'Contact' },
   privacy: { path: '/privacy', label: 'Privacy', title: 'Privacy policy' },
@@ -53,25 +71,15 @@ export function pagePath(pathname = '/') {
 
 export function titleForPath(path) {
   if (path === '/') return 'Mojigana | Learn Hiragana & Katakana';
-  if (path === '/flashcards') return 'Mojigana | Flashcards';
+  if (path === '/flashcards') return 'Mojigana | Free Hiragana & Katakana Flashcards';
+  if (path === '/hiragana-chart') return 'Mojigana | Hiragana Chart (Romaji)';
+  if (path === '/katakana-chart') return 'Mojigana | Katakana Chart (Romaji)';
+  if (path === '/learn-kana') return 'Mojigana | Learn Hiragana & Katakana';
   if (path === '/about') return 'Mojigana | About';
   if (path === '/contact') return 'Mojigana | Contact';
   if (path === '/privacy') return 'Mojigana | Privacy';
   if (path === '/terms') return 'Mojigana | Terms';
   return 'Mojigana';
-}
-
-export function keywordsForPath(path) {
-  if (path === '/flashcards') {
-    return 'hiragana practice, katakana practice, hiragana flashcards, katakana flashcards, free kana quiz, learn hiragana and katakana, Japanese numbers flashcards';
-  }
-  if (path === '/about') {
-    return 'MojiGana, hiragana flashcards, katakana flashcards, free kana practice';
-  }
-  if (path === '/contact' || path === '/privacy' || path === '/terms') {
-    return 'MojiGana';
-  }
-  return 'hiragana, katakana, hiragana and katakana, learn hiragana, learn katakana, guided course, flashcards, rhythm game, Android app, Google Play, free flashcards, kana study, Japanese flashcards';
 }
 
 export function descriptionForPath(path) {
@@ -80,6 +88,15 @@ export function descriptionForPath(path) {
   }
   if (path === '/flashcards') {
     return 'Practice free hiragana, katakana, and Japanese number flashcards. Choose your characters, then answer by typing or multiple choice.';
+  }
+  if (path === '/hiragana-chart') {
+    return 'Free hiragana chart with every basic syllable, dakuten, and yōon combination. Each character is shown with its usual romaji reading.';
+  }
+  if (path === '/katakana-chart') {
+    return 'Free katakana chart with every basic syllable, dakuten, and yōon combination. Each character is shown with its usual romaji reading.';
+  }
+  if (path === '/learn-kana') {
+    return 'How to learn hiragana and katakana: study order, romaji tips, charts, and free flashcards. Mojigana also offers a guided Android app on Google Play.';
   }
   if (path === '/about') {
     return 'About MojiGana, free hiragana and katakana flashcards on the web and an Android app on Google Play.';

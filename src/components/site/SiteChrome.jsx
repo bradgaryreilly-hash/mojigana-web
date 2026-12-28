@@ -10,6 +10,12 @@ const HEADER_NAV = [
   SITE_PAGES.contact,
 ];
 
+const FOOTER_LEARN = [
+  SITE_PAGES.hiraganaChart,
+  SITE_PAGES.katakanaChart,
+  SITE_PAGES.learnKana,
+];
+
 const FOOTER_NAV = [
   SITE_PAGES.home,
   SITE_PAGES.flashcards,
@@ -160,6 +166,26 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
       >
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-8 sm:px-6">
           <PlayStoreLink imgClassName="h-12 w-auto" />
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+            aria-label="Hiragana chart, katakana chart, and learn kana guides"
+          >
+            {FOOTER_LEARN.map((item) => {
+              const active = path === item.path;
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`text-xs font-bold uppercase tracking-wide ${
+                    active ? linkActive : muted
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
             aria-label="Home, flashcards, about, contact, privacy, and terms"

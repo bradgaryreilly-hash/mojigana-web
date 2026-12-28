@@ -4,12 +4,10 @@ import SiteChrome from './components/site/SiteChrome';
 import LandingHome from './components/site/LandingHome';
 import InfoPage from './components/site/InfoPage';
 import { useSiteTheme } from './hooks/useSiteTheme';
-import {
-  descriptionForPath,
-  keywordsForPath,
-  pagePath,
-  titleForPath,
-} from './lib/sitePaths';
+import KanaChartPage from './components/site/KanaChartPage';
+import LearnKanaGuide from './components/site/LearnKanaGuide';
+import { jsonLdGraphForPath, SITE_ORIGIN } from './lib/siteSeo';
+import { descriptionForPath, pagePath, titleForPath } from './lib/sitePaths';
 
 const INFO_PAGE_KEYS = {
   '/about': 'about',
@@ -17,8 +15,6 @@ const INFO_PAGE_KEYS = {
   '/privacy': 'privacy',
   '/terms': 'terms',
 };
-
-const SITE_ORIGIN = 'https://www.mojigana.com';
 
 const MissingPage = ({ isDark }) => (
   <div className="mx-auto max-w-3xl px-5 pb-16 pt-16 text-center sm:px-8">
@@ -61,7 +57,6 @@ const Root = () => {
     const description = descriptionForPath(path);
     document.title = title;
     setMeta('meta[name="description"]', 'content', description);
-    setMeta('meta[name="keywords"]', 'content', keywordsForPath(path));
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[name="twitter:title"]', 'content', title);
@@ -69,6 +64,10 @@ const Root = () => {
     const canonicalPath = path === '/' ? '/' : path;
     setMeta('link[rel="canonical"]', 'href', `${SITE_ORIGIN}${canonicalPath}`);
     setMeta('meta[property="og:url"]', 'content', `${SITE_ORIGIN}${canonicalPath}`);
+    const ld = document.getElementById('mojigana-jsonld');
+    if (ld) {
+      ld.textContent = JSON.stringify(jsonLdGraphForPath(path));
+    }
   }, [path]);
 
   useEffect(() => {
@@ -94,8 +93,19 @@ const Root = () => {
   return (
     <SiteChrome path={path} isDark={isDark} toggleTheme={toggleTheme}>
       {path === '/' && <LandingHome isDark={isDark} />}
+      {path === '/hiragana-chart' && (
+        <KanaChartPage script="hiragana" isDark={isDark} />
+      )}
+      {path === '/katakana-chart' && (
+        <KanaChartPage script="katakana" isDark={isDark} />
+      )}
+      {path === '/learn-kana' && <LearnKanaGuide isDark={isDark} />}
       {infoKey && <InfoPage pageKey={infoKey} isDark={isDark} />}
-      {path !== '/' && !infoKey && <MissingPage isDark={isDark} />}
+      {path !== '/' &&
+        !infoKey &&
+        path !== '/hiragana-chart' &&
+        path !== '/katakana-chart' &&
+        path !== '/learn-kana' && <MissingPage isDark={isDark} />}
     </SiteChrome>
   );
 };

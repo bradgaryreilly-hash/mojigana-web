@@ -2,6 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { patchRouteHtml } from './src/lib/patchRouteHtml.js'
+import { STATIC_ROUTE_DIRS } from './src/lib/sitePaths.js'
+import { buildRobotsTxt, buildSitemapXml } from './src/lib/siteSeo.js'
 
 /**
  * GitHub Pages + WebKit: strip crossorigin; move script to end of body; use a
@@ -82,8 +85,10 @@ function inlineIifeBundle() {
           /* keep the external script tag if the bundle file is missing */
         }
       }
-      await fs.writeFile(htmlPath, html, 'utf-8')
-      await copyRouteHtml(outDir, html)
+      const lastmod = new Date().toISOString().slice(0, 10)
+      const homeHtml = patchRouteHtml(html, '/')
+      await fs.writeFile(htmlPath, homeHtml, 'utf-8')
+      await copyRouteHtml(outDir, html, lastmod)
     },
   }
 }
@@ -93,14 +98,17 @@ function inlineIifeBundle() {
  * (and 404.html) so mojigana.com/privacy and the other pages load directly.
  * Keep folder names in sync with STATIC_ROUTE_DIRS in src/lib/sitePaths.js.
  */
-async function copyRouteHtml(outDir, html) {
-  const routes = ['flashcards', 'about', 'contact', 'privacy', 'terms']
-  for (const route of routes) {
+async function copyRouteHtml(outDir, html, lastmod) {
+  for (const route of STATIC_ROUTE_DIRS) {
+    const routePath = `/${route}`
+    const patched = patchRouteHtml(html, routePath)
     const dir = path.join(outDir, route)
     await fs.mkdir(dir, { recursive: true })
-    await fs.writeFile(path.join(dir, 'index.html'), html, 'utf-8')
+    await fs.writeFile(path.join(dir, 'index.html'), patched, 'utf-8')
   }
-  await fs.writeFile(path.join(outDir, '404.html'), html, 'utf-8')
+  await fs.writeFile(path.join(outDir, '404.html'), patchRouteHtml(html, '/'), 'utf-8')
+  await fs.writeFile(path.join(outDir, 'sitemap.xml'), buildSitemapXml(lastmod), 'utf-8')
+  await fs.writeFile(path.join(outDir, 'robots.txt'), buildRobotsTxt(), 'utf-8')
 }
 
 // https://vite.dev/config/
