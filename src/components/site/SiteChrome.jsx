@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { SITE_PAGES } from '../../lib/sitePaths';
+import PlayStoreLink from './PlayStoreLink';
 
 const FOOTER_NAV = [
   SITE_PAGES.home,
@@ -70,6 +71,9 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
         </header>
         <main className="flex-1">{children}</main>
         <footer className={`px-3 sm:px-4 py-4 ${headerBg}`}>
+          <div className="mb-3 flex justify-center">
+            <PlayStoreLink imgClassName="h-12 w-auto" />
+          </div>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5"
             aria-label="Home, about, contact, privacy, and terms"

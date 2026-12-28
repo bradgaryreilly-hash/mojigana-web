@@ -3,6 +3,7 @@ import { ChevronLeft, Info, Settings, X } from 'lucide-react';
 import { TEXT_INPUT_NOTES } from '../../data/kanaData';
 import { SITE_INFO_ORDER, SITE_INFO_PAGES } from '../../data/siteInfoContent';
 import { pathForInfoKey } from '../../lib/sitePaths';
+import { PLAY_STORE_URL } from '../../data/androidApp';
 
 const SettingsModal = ({
   isDark,
@@ -344,6 +345,18 @@ const SettingsModal = ({
                   {SITE_INFO_PAGES[key].title}
                 </a>
               ))}
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block w-full text-left py-3 px-4 rounded-2xl text-sm font-bold transition-all active:scale-[0.99] ${
+                  isDark
+                    ? 'bg-slate-900/80 text-slate-200 border border-slate-700 hover:border-[#06948E]/50'
+                    : 'bg-slate-50 text-slate-800 border border-slate-100 hover:border-[#06948E]/30'
+                }`}
+              >
+                Android app on Google Play
+              </a>
             </div>
           </div>
           </>

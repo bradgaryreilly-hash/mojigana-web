@@ -71,18 +71,18 @@ export function keywordsForPath(path) {
   if (path === '/contact' || path === '/privacy' || path === '/terms') {
     return 'MojiGana';
   }
-  return 'hiragana, katakana, hiragana and katakana, flashcards, free flashcards, hiragana practice, katakana practice, learn hiragana, learn katakana, kana study, Japanese flashcards';
+  return 'hiragana, katakana, hiragana and katakana, flashcards, free flashcards, hiragana practice, katakana practice, learn hiragana, learn katakana, kana study, Japanese flashcards, Android app, Google Play';
 }
 
 export function descriptionForPath(path) {
   if (path === '/') {
-    return 'Free customizable hiragana and katakana flashcards. Practice the characters you choose, including Japanese numbers, in your browser. No account.';
+    return 'Free customizable hiragana and katakana flashcards in your browser. The Android app is on Google Play with a guided course, flashcards, and a rhythm game.';
   }
   if (path === '/flashcards') {
     return 'Practice free hiragana, katakana, and Japanese number flashcards. Choose your characters, then answer by typing or multiple choice.';
   }
   if (path === '/about') {
-    return 'About MojiGana, free hiragana and katakana flashcards you can practice in the browser.';
+    return 'About MojiGana, free hiragana and katakana flashcards on the web and an Android app on Google Play.';
   }
   if (path === '/contact') return 'Contact MojiGana.';
   if (path === '/privacy') {

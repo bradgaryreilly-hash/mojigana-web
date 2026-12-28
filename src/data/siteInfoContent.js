@@ -10,6 +10,7 @@ export const SITE_INFO_PAGES = {
       'My goal is to keep MojiGana simple, clean, and fast. I wanted an interface that stays out of your way and flashcards that feel snappy.',
       'Test the kana you want, in the way you want. If you want to check the answer, go ahead. The focus is entirely on a frictionless, self-guided experience where you\'re the one in control of your progress.',
       'This is just the beginning for MojiGana. I have much more to implement, and I\'m excited to keep building this into the tool I always wanted for myself.',
+      'MojiGana is also on Google Play as Mojigana: Hiragana & Katakana. The Android app includes a guided course, flashcards, and a rhythm game, and it contains ads. Get it from https://play.google.com/store/apps/details?id=com.mojigana&hl=en.',
       'Have feedback?',
       'If you have any issues with the app or have ideas on how to make it better, please do not hesitate to email me. I\'d love to hear from you!',
       '— The MojiGana Creator',
@@ -20,6 +21,7 @@ export const SITE_INFO_PAGES = {
     title: 'Contact',
     paragraphs: [
       'For questions, feedback, bug reports, or privacy-related requests, email contact@mojigana.com.',
+      'The Android app is available from https://play.google.com/store/apps/details?id=com.mojigana&hl=en.',
       'Mojigana Studio, 552 Clark Rd, Ste 4101009, Coquitlam, BC, V3J 3X5, Canada.',
     ],
   },

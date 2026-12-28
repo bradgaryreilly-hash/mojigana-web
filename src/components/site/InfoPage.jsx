@@ -1,4 +1,5 @@
 import { SITE_INFO_PAGES } from '../../data/siteInfoContent';
+import { labelForHref } from '../../lib/linkLabels';
 
 const TOKEN = /(https?:\/\/[^\s]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
 
@@ -24,7 +25,7 @@ const RichText = ({ text, isDark }) => {
           ? {}
           : { target: '_blank', rel: 'noreferrer' })}
       >
-        {token}
+        {isEmail ? token : labelForHref(token)}
       </a>,
     );
     if (trailing) nodes.push(trailing);
