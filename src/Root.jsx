@@ -5,7 +5,6 @@ import LandingHome from './components/site/LandingHome';
 import InfoPage from './components/site/InfoPage';
 import { useSiteTheme } from './hooks/useSiteTheme';
 import KanaChartPage from './components/site/KanaChartPage';
-import LearnKanaGuide from './components/site/LearnKanaGuide';
 import { jsonLdGraphForPath, SITE_ORIGIN } from './lib/siteSeo';
 import { descriptionForPath, pagePath, titleForPath } from './lib/sitePaths';
 
@@ -99,13 +98,11 @@ const Root = () => {
       {path === '/katakana-chart' && (
         <KanaChartPage script="katakana" isDark={isDark} />
       )}
-      {path === '/learn-kana' && <LearnKanaGuide isDark={isDark} />}
       {infoKey && <InfoPage pageKey={infoKey} isDark={isDark} />}
       {path !== '/' &&
         !infoKey &&
         path !== '/hiragana-chart' &&
-        path !== '/katakana-chart' &&
-        path !== '/learn-kana' && <MissingPage isDark={isDark} />}
+        path !== '/katakana-chart' && <MissingPage isDark={isDark} />}
     </SiteChrome>
   );
 };

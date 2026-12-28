@@ -55,13 +55,13 @@ const LandingHome = ({ isDark }) => {
               <PlayStoreLink className="-ml-1 self-start" imgClassName="h-14 w-auto sm:h-16" />
               <a
                 href="/flashcards"
-                className={`inline-flex w-full items-center justify-center rounded-2xl border-2 px-5 py-4 text-center text-sm font-black uppercase tracking-wide transition-colors sm:text-base ${
+                className={`inline-flex max-w-full self-start items-center justify-center rounded-2xl border-2 px-5 py-4 text-center text-sm font-black uppercase tracking-wide transition-colors sm:text-base ${
                   isDark
                     ? 'border-[#7cff6b] bg-[#7cff6b]/10 text-[#7cff6b] hover:bg-[#7cff6b]/20'
                     : 'border-[#0f8a32] bg-emerald-50 text-[#0f8a32] hover:bg-emerald-100/80'
                 }`}
               >
-                Open free hiragana & katakana flashcards
+                Free hiragana & katakana flashcards
               </a>
             </div>
             <p className={`mt-4 text-sm ${muted}`}>
@@ -110,18 +110,16 @@ const LandingHome = ({ isDark }) => {
             id="learn-kana-heading"
             className={`mt-3 text-2xl font-black tracking-tight sm:text-3xl ${heading}`}
           >
-            Charts and a short guide
+            Hiragana and katakana charts
           </h2>
           <p className={`mt-3 max-w-2xl text-base leading-relaxed ${body}`}>
-            Reference every hiragana and katakana syllable with romaji, then
-            practice with free browser flashcards or the Android app.
+            Reference every hiragana and katakana syllable with its usual romaji
+            reading.
           </p>
           <ul className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
             {[
               { href: '/hiragana-chart', label: 'Hiragana chart' },
               { href: '/katakana-chart', label: 'Katakana chart' },
-              { href: '/learn-kana', label: 'Beginner guide' },
-              { href: '/flashcards', label: 'Free flashcards' },
             ].map((item) => (
               <li key={item.href}>
                 <a

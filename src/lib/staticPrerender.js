@@ -68,20 +68,6 @@ ${TEXT_INPUT_NOTES.map(
   return prerenderShell(`${scriptLabel} chart`, body);
 }
 
-function learnGuideHtml() {
-  const body = `<p style="margin:0 0 0.75rem;opacity:0.92">Hiragana and katakana are the two phonetic scripts used in modern Japanese. Together they are often called <em>kana</em>. You do not need to memorize thousands of symbols at once: both sets use the same sounds, arranged in a predictable table.</p>
-<h2 style="font-size:1.1rem;font-weight:700;margin:1rem 0 0.5rem">Suggested order</h2>
-<ol style="margin:0;padding-left:1.25rem;opacity:0.92">
-<li>Learn <strong>hiragana</strong> first — it appears in native words and grammar. Use the <a href="/hiragana-chart" style="color:#7cff6b">hiragana chart</a>.</li>
-<li>Then learn <strong>katakana</strong> for loanwords and names. Use the <a href="/katakana-chart" style="color:#7cff6b">katakana chart</a>.</li>
-<li>Practice daily with a few rows at a time. <a href="/flashcards" style="color:#7cff6b">Browser flashcards</a> let you pick exactly which characters to quiz.</li>
-<li>For a structured path, try ${esc(ANDROID_APP.name)} on Google Play — it includes a guided course, flashcards, and a rhythm game.</li>
-</ol>
-<h2 style="font-size:1.1rem;font-weight:700;margin:1rem 0 0.5rem">Romaji</h2>
-<p style="margin:0;opacity:0.92">Romaji is the Roman-letter spelling of kana sounds (for example あ → a, し → shi). MojiGana flashcards accept common alternate spellings such as <em>si</em> for し and <em>tu</em> for つ when typing answers.</p>`;
-  return prerenderShell('Learn hiragana and katakana', body);
-}
-
 function homeHtml() {
   const body = `<p style="margin:0 0 0.75rem;opacity:0.92">${esc(descriptionForPath('/'))}</p>
 <p style="margin:0 0 0.75rem;opacity:0.92"><strong>Free web flashcards:</strong> <a href="/flashcards" style="color:#7cff6b">Practice hiragana and katakana online</a> in your browser—no install.</p>
@@ -90,7 +76,6 @@ function homeHtml() {
 <li><a href="/flashcards" style="color:#7cff6b">Free web flashcards</a></li>
 <li><a href="/hiragana-chart" style="color:#7cff6b">Hiragana chart</a></li>
 <li><a href="/katakana-chart" style="color:#7cff6b">Katakana chart</a></li>
-<li><a href="/learn-kana" style="color:#7cff6b">Beginner guide to kana</a></li>
 </ul>
 <p style="margin:1rem 0 0;opacity:0.92">${esc(ANDROID_APP.name)} on Google Play.</p>`;
   return prerenderShell(titleForPath('/'), body);
@@ -117,7 +102,6 @@ export function staticRootHtml(path) {
   if (path === '/flashcards') return flashcardsHtml();
   if (path === '/hiragana-chart') return chartPageHtml('hiragana');
   if (path === '/katakana-chart') return chartPageHtml('katakana');
-  if (path === '/learn-kana') return learnGuideHtml();
   if (path === '/about') return infoPageHtml('about');
   if (path === '/contact') return infoPageHtml('contact');
   if (path === '/privacy') return infoPageHtml('privacy');

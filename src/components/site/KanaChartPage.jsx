@@ -9,27 +9,27 @@ import PlayStoreLink from './PlayStoreLink';
 
 const KanaCell = ({ kanaKey, script, isDark }) => {
   if (!kanaKey) {
-    return <div className="aspect-square w-full" aria-hidden="true" />;
+    return <div className="h-12 w-full sm:h-[3.25rem]" aria-hidden="true" />;
   }
   const kana = kanaForKey(kanaKey, script);
   const romaji = romajiForKey(kanaKey);
   const multi = kana.length > 1;
   return (
     <div
-      className={`flex aspect-square w-full flex-col items-center justify-center rounded-xl border p-1 sm:p-1.5 ${
+      className={`flex h-12 w-full flex-col items-center justify-center rounded-md border px-0.5 sm:h-[3.25rem] ${
         isDark ? 'border-white/10 bg-white/[0.04]' : 'border-slate-200 bg-white'
       }`}
     >
       <span
         className={`font-medium leading-none ${
-          multi ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
+          multi ? 'text-[15px] sm:text-base' : 'text-lg sm:text-xl'
         }`}
         style={{ fontFamily: "'Sawarabi Gothic', sans-serif" }}
       >
         {kana}
       </span>
       <span
-        className={`mt-1 text-[10px] font-bold uppercase tracking-wide sm:text-[11px] ${
+        className={`mt-0.5 text-[10px] font-bold leading-none tracking-wide ${
           isDark ? 'text-emerald-100/55' : 'text-slate-500'
         }`}
       >
@@ -39,30 +39,33 @@ const KanaCell = ({ kanaKey, script, isDark }) => {
   );
 };
 
-const KanaGrid = ({ title, grid, script, isDark }) => (
-  <section className="mt-10" aria-labelledby={`${title.replace(/\s+/g, '-')}-heading`}>
-    <h2
-      id={`${title.replace(/\s+/g, '-')}-heading`}
-      className={`text-lg font-black tracking-tight sm:text-xl ${
-        isDark ? 'text-white' : 'text-slate-900'
-      }`}
-    >
-      {title}
-    </h2>
-    <div className="mt-4 grid grid-cols-5 gap-1.5 sm:gap-2">
-      {grid.flatMap((row, rowIndex) =>
-        row.map((key, colIndex) => (
-          <KanaCell
-            key={`${rowIndex}-${colIndex}-${key || 'empty'}`}
-            kanaKey={key}
-            script={script}
-            isDark={isDark}
-          />
-        )),
-      )}
-    </div>
-  </section>
-);
+const KanaGrid = ({ title, grid, script, isDark }) => {
+  const cols = grid[0]?.length === 3 ? 'grid-cols-3 max-w-[16.5rem]' : 'grid-cols-5 max-w-[22rem]';
+  return (
+    <section className="mt-6" aria-labelledby={`${title.replace(/\s+/g, '-')}-heading`}>
+      <h2
+        id={`${title.replace(/\s+/g, '-')}-heading`}
+        className={`text-base font-black tracking-tight sm:text-lg ${
+          isDark ? 'text-white' : 'text-slate-900'
+        }`}
+      >
+        {title}
+      </h2>
+      <div className={`mt-2 grid gap-1 ${cols}`}>
+        {grid.flatMap((row, rowIndex) =>
+          row.map((key, colIndex) => (
+            <KanaCell
+              key={`${rowIndex}-${colIndex}-${key || 'empty'}`}
+              kanaKey={key}
+              script={script}
+              isDark={isDark}
+            />
+          )),
+        )}
+      </div>
+    </section>
+  );
+};
 
 const KanaChartPage = ({ script, isDark }) => {
   const isKatakana = script === 'katakana';
@@ -74,7 +77,7 @@ const KanaChartPage = ({ script, isDark }) => {
     : 'border-slate-200 bg-white';
 
   return (
-    <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
+    <article className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">
       <p
         className={`text-xs font-black uppercase tracking-[0.2em] ${
           isDark ? 'text-[#7cff6b]' : 'text-[#0f8a32]'
@@ -82,18 +85,18 @@ const KanaChartPage = ({ script, isDark }) => {
       >
         Reference chart
       </p>
-      <h1 className={`mt-3 text-3xl font-black tracking-tight sm:text-4xl ${heading}`}>
+      <h1 className={`mt-2 text-2xl font-black tracking-tight sm:text-3xl ${heading}`}>
         {scriptLabel} chart
       </h1>
-      <p className={`mt-4 text-base leading-relaxed ${body}`}>
+      <p className={`mt-2 text-sm leading-relaxed sm:text-base ${body}`}>
         {isKatakana
           ? 'Katakana (カタカナ) is used for loanwords, foreign names, and emphasis. The sounds match hiragana — only the shapes differ.'
           : 'Hiragana (ひらがな) is the first script most Japanese learners study. Use this chart to check each syllable and its usual romaji reading.'}
       </p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <a
           href="/flashcards"
-          className="inline-flex items-center justify-center rounded-full bg-[#7cff6b] px-5 py-3 text-sm font-black uppercase tracking-wider text-[#07110a]"
+          className="inline-flex w-fit max-w-full self-start items-center justify-center rounded-full bg-[#7cff6b] px-4 py-2.5 text-sm font-black uppercase tracking-wider text-[#07110a]"
         >
           Practice flashcards
         </a>
@@ -108,15 +111,6 @@ const KanaChartPage = ({ script, isDark }) => {
           }`}
         >
           {isKatakana ? 'hiragana' : 'katakana'} chart
-        </a>{' '}
-        or the{' '}
-        <a
-          href="/learn-kana"
-          className={`font-bold underline underline-offset-2 ${
-            isDark ? 'text-[#7cff6b]' : 'text-[#0f8a32]'
-          }`}
-        >
-          beginner guide
         </a>
         .
       </p>
@@ -141,7 +135,7 @@ const KanaChartPage = ({ script, isDark }) => {
       />
 
       <section
-        className={`mt-10 rounded-2xl border p-5 ${card}`}
+        className={`mt-8 rounded-2xl border p-5 ${card}`}
         aria-labelledby="typing-notes-heading"
       >
         <h2

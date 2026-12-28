@@ -75,7 +75,7 @@ export function buildSitemapXml(lastmodIso) {
     const priority =
       path === '/'
         ? '1.0'
-        : path.includes('chart') || path === '/learn-kana'
+        : path.includes('chart')
           ? '0.85'
           : '0.7';
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmodIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;

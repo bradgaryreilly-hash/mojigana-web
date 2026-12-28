@@ -7,7 +7,6 @@ export const STATIC_ROUTE_DIRS = [
   'terms',
   'hiragana-chart',
   'katakana-chart',
-  'learn-kana',
 ];
 
 export const SITE_PAGES = {
@@ -26,11 +25,6 @@ export const SITE_PAGES = {
     path: '/katakana-chart',
     label: 'Katakana chart',
     title: 'Katakana chart',
-  },
-  learnKana: {
-    path: '/learn-kana',
-    label: 'Learn kana',
-    title: 'Learn hiragana & katakana',
   },
   about: { path: '/about', label: 'About', title: 'About MojiGana' },
   contact: { path: '/contact', label: 'Contact', title: 'Contact' },
@@ -78,7 +72,6 @@ export function titleForPath(path) {
   if (path === '/flashcards') return 'Mojigana | Free Hiragana & Katakana Flashcards';
   if (path === '/hiragana-chart') return 'Mojigana | Hiragana Chart (Romaji)';
   if (path === '/katakana-chart') return 'Mojigana | Katakana Chart (Romaji)';
-  if (path === '/learn-kana') return 'Mojigana | Learn Hiragana & Katakana';
   if (path === '/about') return 'Mojigana | About';
   if (path === '/contact') return 'Mojigana | Contact';
   if (path === '/privacy') return 'Mojigana | Privacy';
@@ -98,9 +91,6 @@ export function descriptionForPath(path) {
   }
   if (path === '/katakana-chart') {
     return 'Free katakana chart with every basic syllable, dakuten, and yōon combination. Each character is shown with its usual romaji reading.';
-  }
-  if (path === '/learn-kana') {
-    return 'How to learn hiragana and katakana: study order, romaji tips, charts, and free flashcards. Mojigana also offers a guided Android app on Google Play.';
   }
   if (path === '/about') {
     return 'About MojiGana, free hiragana and katakana flashcards on the web and an Android app on Google Play.';

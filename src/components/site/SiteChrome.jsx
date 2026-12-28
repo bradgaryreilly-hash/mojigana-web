@@ -13,7 +13,6 @@ const HEADER_NAV = [
 const FOOTER_LEARN = [
   SITE_PAGES.hiraganaChart,
   SITE_PAGES.katakanaChart,
-  SITE_PAGES.learnKana,
 ];
 
 const FOOTER_NAV = [
@@ -189,7 +188,7 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
           <PlayStoreLink imgClassName="h-12 w-auto" />
           <nav
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
-            aria-label="Hiragana chart, katakana chart, and learn kana guides"
+            aria-label="Hiragana chart and katakana chart"
           >
             {FOOTER_LEARN.map((item) => {
               const active = path === item.path;
