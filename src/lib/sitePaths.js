@@ -8,8 +8,8 @@ export const STATIC_ROUTE_DIRS = [
 ];
 
 export const SITE_PAGES = {
-  home: { path: '/', label: 'Home', title: 'MojiGana' },
-  flashcards: { path: '/flashcards', label: 'Flashcards', title: 'MojiGana' },
+  home: { path: '/', label: 'Home', title: 'Mojigana' },
+  flashcards: { path: '/flashcards', label: 'Flashcards', title: 'Mojigana' },
   about: { path: '/about', label: 'About', title: 'About MojiGana' },
   contact: { path: '/contact', label: 'Contact', title: 'Contact' },
   privacy: { path: '/privacy', label: 'Privacy', title: 'Privacy policy' },
@@ -52,13 +52,13 @@ export function pagePath(pathname = '/') {
 }
 
 export function titleForPath(path) {
-  if (path === '/') return 'MojiGana | Free Hiragana & Katakana Flashcards';
-  if (path === '/flashcards') return 'MojiGana | Flashcards';
-  if (path === '/about') return 'MojiGana | About';
-  if (path === '/contact') return 'MojiGana | Contact';
-  if (path === '/privacy') return 'MojiGana | Privacy';
-  if (path === '/terms') return 'MojiGana | Terms';
-  return 'MojiGana';
+  if (path === '/') return 'Mojigana | Learn Hiragana & Katakana';
+  if (path === '/flashcards') return 'Mojigana | Flashcards';
+  if (path === '/about') return 'Mojigana | About';
+  if (path === '/contact') return 'Mojigana | Contact';
+  if (path === '/privacy') return 'Mojigana | Privacy';
+  if (path === '/terms') return 'Mojigana | Terms';
+  return 'Mojigana';
 }
 
 export function keywordsForPath(path) {
@@ -71,12 +71,12 @@ export function keywordsForPath(path) {
   if (path === '/contact' || path === '/privacy' || path === '/terms') {
     return 'MojiGana';
   }
-  return 'hiragana, katakana, hiragana and katakana, flashcards, free flashcards, hiragana practice, katakana practice, learn hiragana, learn katakana, kana study, Japanese flashcards, Android app, Google Play';
+  return 'hiragana, katakana, hiragana and katakana, learn hiragana, learn katakana, guided course, flashcards, rhythm game, Android app, Google Play, free flashcards, kana study, Japanese flashcards';
 }
 
 export function descriptionForPath(path) {
   if (path === '/') {
-    return 'Free customizable hiragana and katakana flashcards in your browser. The Android app is on Google Play with a guided course, flashcards, and a rhythm game.';
+    return 'Mojigana: Hiragana & Katakana is an Android app with a guided course, flashcards, and a rhythm game. Free browser flashcards are also available.';
   }
   if (path === '/flashcards') {
     return 'Practice free hiragana, katakana, and Japanese number flashcards. Choose your characters, then answer by typing or multiple choice.';

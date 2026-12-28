@@ -20,6 +20,7 @@ import {
   schedulePersist,
   flushPersist,
 } from '../lib/persistedState';
+import { applyDocumentTheme } from '../lib/documentTheme';
 
 /** Space / NBSP / full-width space etc. — Android keyboards often differ from iOS. */
 function isSingleWhitespaceConfirmChar(data) {
@@ -135,6 +136,10 @@ export const useMojiganaApp = () => {
   const nextQuizItem = quizQueue[1] || null;
   const currentQuizItemRef = useRef(currentQuizItem);
   currentQuizItemRef.current = currentQuizItem;
+
+  useEffect(() => {
+    applyDocumentTheme(isDark);
+  }, [isDark]);
 
   useEffect(() => {
     currentViewRef.current = currentView;

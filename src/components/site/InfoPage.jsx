@@ -5,8 +5,8 @@ const TOKEN = /(https?:\/\/[^\s]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
 
 const RichText = ({ text, isDark }) => {
   const linkClass = isDark
-    ? 'text-[#2DD4BF] underline underline-offset-2'
-    : 'text-[#06948E] underline underline-offset-2';
+    ? 'text-[#7cff6b] underline underline-offset-2'
+    : 'text-[#0f8a32] underline underline-offset-2';
   const nodes = [];
   let last = 0;
   for (const match of text.matchAll(TOKEN)) {
@@ -40,10 +40,10 @@ const InfoPage = ({ pageKey, isDark }) => {
   if (!page) return null;
 
   return (
-    <article className="px-5 sm:px-8 pt-8 pb-16">
+    <article className="mx-auto w-full max-w-3xl px-5 pb-16 pt-10 sm:px-8">
       <h1
-        className={`text-3xl font-black tracking-tight ${
-          isDark ? 'text-slate-100' : 'text-slate-800'
+        className={`text-3xl font-black tracking-tight sm:text-4xl ${
+          isDark ? 'text-white' : 'text-slate-900'
         }`}
       >
         {page.title}
@@ -53,7 +53,7 @@ const InfoPage = ({ pageKey, isDark }) => {
           <p
             key={text}
             className={`text-[15px] leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-600'
+              isDark ? 'text-emerald-50/80' : 'text-slate-600'
             }`}
           >
             <RichText text={text} isDark={isDark} />
@@ -64,7 +64,7 @@ const InfoPage = ({ pageKey, isDark }) => {
         <section key={section.heading} className="mt-8">
           <h2
             className={`text-lg font-black tracking-tight ${
-              isDark ? 'text-slate-100' : 'text-slate-800'
+              isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
             {section.heading}
@@ -74,7 +74,7 @@ const InfoPage = ({ pageKey, isDark }) => {
               <p
                 key={text}
                 className={`text-[15px] leading-relaxed ${
-                  isDark ? 'text-slate-300' : 'text-slate-600'
+                  isDark ? 'text-emerald-50/80' : 'text-slate-600'
                 }`}
               >
                 <RichText text={text} isDark={isDark} />
