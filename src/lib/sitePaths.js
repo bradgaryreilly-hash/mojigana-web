@@ -12,7 +12,11 @@ export const STATIC_ROUTE_DIRS = [
 
 export const SITE_PAGES = {
   home: { path: '/', label: 'Home', title: 'Mojigana' },
-  flashcards: { path: '/flashcards', label: 'Flashcards', title: 'Mojigana' },
+  flashcards: {
+    path: '/flashcards',
+    label: 'Free web flashcards',
+    title: 'Mojigana',
+  },
   hiraganaChart: {
     path: '/hiragana-chart',
     label: 'Hiragana chart',

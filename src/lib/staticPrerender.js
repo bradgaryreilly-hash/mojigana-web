@@ -84,12 +84,13 @@ function learnGuideHtml() {
 
 function homeHtml() {
   const body = `<p style="margin:0 0 0.75rem;opacity:0.92">${esc(descriptionForPath('/'))}</p>
+<p style="margin:0 0 0.75rem;opacity:0.92"><strong>Free web flashcards:</strong> <a href="/flashcards" style="color:#7cff6b">Practice hiragana and katakana online</a> in your browser—no install.</p>
 <h2 style="font-size:1.1rem;font-weight:700;margin:1rem 0 0.5rem">Learn hiragana and katakana</h2>
 <ul style="margin:0;padding-left:1.25rem;opacity:0.92">
+<li><a href="/flashcards" style="color:#7cff6b">Free web flashcards</a></li>
 <li><a href="/hiragana-chart" style="color:#7cff6b">Hiragana chart</a></li>
 <li><a href="/katakana-chart" style="color:#7cff6b">Katakana chart</a></li>
 <li><a href="/learn-kana" style="color:#7cff6b">Beginner guide to kana</a></li>
-<li><a href="/flashcards" style="color:#7cff6b">Free browser flashcards</a></li>
 </ul>
 <p style="margin:1rem 0 0;opacity:0.92">${esc(ANDROID_APP.name)} on Google Play.</p>`;
   return prerenderShell(titleForPath('/'), body);

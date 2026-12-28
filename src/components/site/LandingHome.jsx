@@ -47,17 +47,25 @@ const LandingHome = ({ isDark }) => {
               {ANDROID_APP.name} teaches the two basic Japanese scripts with a
               guided course, flashcards, and a rhythm game.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <PlayStoreLink className="-ml-1" imgClassName="h-14 w-auto sm:h-16" />
+            <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${body}`}>
+              <span className={`font-black ${heading}`}>Free web flashcards: </span>
+              practice hiragana and katakana in your browser—no install, no sign-up.
+            </p>
+            <div className="mt-8 flex w-full max-w-xl flex-col gap-3">
+              <PlayStoreLink className="-ml-1 self-start" imgClassName="h-14 w-auto sm:h-16" />
               <a
                 href="/flashcards"
-                className={`inline-flex items-center justify-center rounded-full border px-5 py-3 text-sm font-black uppercase tracking-wider transition-colors ${secondaryBtn}`}
+                className={`inline-flex w-full items-center justify-center rounded-2xl border-2 px-5 py-4 text-center text-sm font-black uppercase tracking-wide transition-colors sm:text-base ${
+                  isDark
+                    ? 'border-[#7cff6b] bg-[#7cff6b]/10 text-[#7cff6b] hover:bg-[#7cff6b]/20'
+                    : 'border-[#0f8a32] bg-emerald-50 text-[#0f8a32] hover:bg-emerald-100/80'
+                }`}
               >
-                Try browser flashcards
+                Open free hiragana & katakana flashcards
               </a>
             </div>
             <p className={`mt-4 text-sm ${muted}`}>
-              Free to download. The Android app contains ads.
+              Android app: free to download and contains ads.
             </p>
           </div>
 
