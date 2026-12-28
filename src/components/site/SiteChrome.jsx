@@ -4,10 +4,16 @@ import { SITE_PAGES } from '../../lib/sitePaths';
 import PlayStoreLink from './PlayStoreLink';
 
 const HEADER_NAV = [
-  { href: '/#features', label: 'Features' },
   SITE_PAGES.flashcards,
+  { href: '/#features', label: 'Features' },
   SITE_PAGES.about,
   SITE_PAGES.contact,
+];
+
+const FOOTER_LEARN = [
+  SITE_PAGES.hiraganaChart,
+  SITE_PAGES.katakanaChart,
+  SITE_PAGES.learnKana,
 ];
 
 const FOOTER_NAV = [
@@ -68,7 +74,7 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
               height="40"
               className="h-10 w-10 rounded-xl object-cover"
             />
-            <span className="truncate text-lg font-black tracking-tight sm:text-xl">
+            <span className="hidden text-lg font-black tracking-tight min-[400px]:inline sm:text-xl">
               Mojigana
             </span>
           </a>
@@ -80,13 +86,22 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
             {HEADER_NAV.map((item) => {
               const href = item.href || item.path;
               const active = item.path ? path === item.path : false;
+              const isFlashcards = item.path === SITE_PAGES.flashcards.path;
               return (
                 <a
                   key={href}
                   href={href}
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-full px-3 py-2 text-sm font-bold transition-colors ${
-                    active ? linkActive : linkIdle
+                    isFlashcards
+                      ? active
+                        ? 'bg-[#7cff6b] text-[#07110a]'
+                        : isDark
+                          ? 'border border-[#7cff6b]/45 text-[#7cff6b] hover:bg-[#7cff6b]/10'
+                          : 'border border-[#0f8a32]/40 text-[#0f8a32] hover:bg-emerald-50'
+                      : active
+                        ? linkActive
+                        : linkIdle
                   }`}
                 >
                   {item.label}
@@ -96,6 +111,18 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <a
+              href={SITE_PAGES.flashcards.path}
+              className={`md:hidden shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-[10px] font-black uppercase tracking-wide sm:px-3 sm:text-[11px] ${
+                path === SITE_PAGES.flashcards.path
+                  ? 'bg-[#7cff6b] text-[#07110a]'
+                  : isDark
+                    ? 'border border-[#7cff6b]/50 text-[#7cff6b]'
+                    : 'border border-[#0f8a32]/45 text-[#0f8a32]'
+              }`}
+            >
+              Free flashcards
+            </a>
             <div className="hidden sm:block">
               <PlayStoreLink imgClassName="h-10 w-auto" />
             </div>
@@ -160,6 +187,26 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
       >
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-8 sm:px-6">
           <PlayStoreLink imgClassName="h-12 w-auto" />
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+            aria-label="Hiragana chart, katakana chart, and learn kana guides"
+          >
+            {FOOTER_LEARN.map((item) => {
+              const active = path === item.path;
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`text-xs font-bold uppercase tracking-wide ${
+                    active ? linkActive : muted
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
             aria-label="Home, flashcards, about, contact, privacy, and terms"

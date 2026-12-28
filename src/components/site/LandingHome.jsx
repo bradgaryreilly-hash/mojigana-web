@@ -1,44 +1,7 @@
-import { NEWS_POSTS } from '../../data/news';
 import { ANDROID_APP } from '../../data/androidApp';
-import { labelForHref } from '../../lib/linkLabels';
 import PlayStoreLink from './PlayStoreLink';
 import PhoneShot from './PhoneShot';
 import RhythmVideo from './RhythmVideo';
-
-const TOKEN =
-  /(https?:\/\/[^\s]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
-
-function paragraphWithLinks(text, isDark) {
-  const linkClass = `underline underline-offset-2 ${
-    isDark ? 'text-[#7cff6b]' : 'text-[#0f8a32]'
-  }`;
-  const nodes = [];
-  let last = 0;
-  let index = 0;
-  for (const match of text.matchAll(TOKEN)) {
-    const start = match.index ?? 0;
-    if (start > last) nodes.push(text.slice(last, start));
-    const raw = match[0];
-    const token = raw.replace(/[.,;:)]+$/, '') || raw;
-    const trailing = raw.slice(token.length);
-    const isEmail = token.includes('@') && !token.startsWith('http');
-    nodes.push(
-      <a
-        key={`${token}-${index}`}
-        href={isEmail ? `mailto:${token}` : token}
-        className={linkClass}
-        {...(isEmail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-      >
-        {isEmail ? token : labelForHref(token)}
-      </a>,
-    );
-    if (trailing) nodes.push(trailing);
-    last = start + raw.length;
-    index += 1;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-}
 
 const COURSE_STEPS = [
   'Start with hiragana or katakana',
@@ -84,17 +47,25 @@ const LandingHome = ({ isDark }) => {
               {ANDROID_APP.name} teaches the two basic Japanese scripts with a
               guided course, flashcards, and a rhythm game.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <PlayStoreLink className="-ml-1" imgClassName="h-14 w-auto sm:h-16" />
+            <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${body}`}>
+              <span className={`font-black ${heading}`}>Free web flashcards: </span>
+              practice hiragana and katakana in your browser—no install, no sign-up.
+            </p>
+            <div className="mt-8 flex w-full max-w-xl flex-col gap-3">
+              <PlayStoreLink className="-ml-1 self-start" imgClassName="h-14 w-auto sm:h-16" />
               <a
                 href="/flashcards"
-                className={`inline-flex items-center justify-center rounded-full border px-5 py-3 text-sm font-black uppercase tracking-wider transition-colors ${secondaryBtn}`}
+                className={`inline-flex w-full items-center justify-center rounded-2xl border-2 px-5 py-4 text-center text-sm font-black uppercase tracking-wide transition-colors sm:text-base ${
+                  isDark
+                    ? 'border-[#7cff6b] bg-[#7cff6b]/10 text-[#7cff6b] hover:bg-[#7cff6b]/20'
+                    : 'border-[#0f8a32] bg-emerald-50 text-[#0f8a32] hover:bg-emerald-100/80'
+                }`}
               >
-                Try browser flashcards
+                Open free hiragana & katakana flashcards
               </a>
             </div>
             <p className={`mt-4 text-sm ${muted}`}>
-              Free to download. The Android app contains ads.
+              Android app: free to download and contains ads.
             </p>
           </div>
 
@@ -124,6 +95,44 @@ const LandingHome = ({ isDark }) => {
               priority
             />
           </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="learn-kana-heading"
+        className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6"
+      >
+        <div className={`rounded-3xl border px-5 py-6 sm:px-8 sm:py-8 ${card}`}>
+          <p className={`text-xs font-black uppercase tracking-[0.22em] ${accent}`}>
+            Learn kana
+          </p>
+          <h2
+            id="learn-kana-heading"
+            className={`mt-3 text-2xl font-black tracking-tight sm:text-3xl ${heading}`}
+          >
+            Charts and a short guide
+          </h2>
+          <p className={`mt-3 max-w-2xl text-base leading-relaxed ${body}`}>
+            Reference every hiragana and katakana syllable with romaji, then
+            practice with free browser flashcards or the Android app.
+          </p>
+          <ul className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+            {[
+              { href: '/hiragana-chart', label: 'Hiragana chart' },
+              { href: '/katakana-chart', label: 'Katakana chart' },
+              { href: '/learn-kana', label: 'Beginner guide' },
+              { href: '/flashcards', label: 'Free flashcards' },
+            ].map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={`inline-flex rounded-full border px-4 py-2.5 text-sm font-bold transition-colors ${secondaryBtn}`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -259,7 +268,7 @@ const LandingHome = ({ isDark }) => {
 
       <section
         aria-labelledby="app-details-heading"
-        className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6"
+        className="mx-auto w-full max-w-6xl px-4 py-10 pb-16 sm:px-6"
       >
         <h2
           id="app-details-heading"
@@ -290,44 +299,6 @@ const LandingHome = ({ isDark }) => {
             {ANDROID_APP.updatedOn}.
           </p>
         </div>
-      </section>
-
-      <section
-        aria-labelledby="news-heading"
-        className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6"
-      >
-        <h2
-          id="news-heading"
-          className={`text-xs font-black uppercase tracking-[0.22em] ${muted}`}
-        >
-          News
-        </h2>
-        {NEWS_POSTS.length === 0 ? (
-          <p className={`mt-4 text-sm ${muted}`}>No updates yet.</p>
-        ) : (
-          <div className="mt-5 grid gap-4 lg:grid-cols-3">
-            {NEWS_POSTS.map((post) => (
-              <article
-                key={`${post.date}-${post.title}`}
-                className={`rounded-3xl border px-5 py-5 ${card}`}
-              >
-                <p className={`text-[11px] font-bold uppercase tracking-wide ${accent}`}>
-                  {post.date}
-                </p>
-                <h3 className={`mt-2 text-xl font-black tracking-tight ${heading}`}>
-                  {post.title}
-                </h3>
-                <div className="mt-3 space-y-3">
-                  {post.paragraphs.map((text) => (
-                    <p key={text} className={`text-[15px] leading-relaxed ${body}`}>
-                      {paragraphWithLinks(text, isDark)}
-                    </p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
       </section>
     </div>
   );
