@@ -12,9 +12,10 @@ const App = () => {
   const app = useMojiganaApp();
 
   const shellBg = app.isDark ? 'bg-slate-900' : 'bg-white';
+  const pageBg = app.isDark ? 'bg-[#070b09]' : 'bg-[#e8eee9]';
 
   return (
-    <div className="min-h-screen w-full bg-slate-900 flex justify-center selection:bg-emerald-100">
+    <div className={`min-h-screen w-full ${pageBg} flex justify-center selection:bg-emerald-100`}>
       <div
         className={`relative box-border flex h-[100dvh] max-h-[100dvh] min-h-0 w-full max-w-xl flex-col overflow-hidden pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] shadow-2xl transition-colors duration-300 ${shellBg}`}
       >

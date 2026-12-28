@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <style>
       /* Runs before JS; avoids a blank white flash if the bundle fails on some browsers */
@@ -7,27 +7,70 @@
       body {
         margin: 0;
         min-height: 100%;
-        background-color: #0f172a;
+        background-color: #070b09;
+      }
+      html[data-theme="light"],
+      html[data-theme="light"] body {
+        background-color: #f4f7f5;
       }
     </style>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('mojigana-app-state');
+          var theme = 'dark';
+          if (raw) {
+            var data = JSON.parse(raw);
+            if (data && (data.theme === 'light' || data.theme === 'dark')) {
+              theme = data.theme;
+            }
+          }
+          document.documentElement.dataset.theme = theme;
+          var bg = theme === 'light' ? '#f4f7f5' : '#070b09';
+          document.documentElement.style.backgroundColor = bg;
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/mojigana-icon.jpg" />
-    <link rel="apple-touch-icon" href="/mojigana-icon.jpg" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://www.mojigana.com/" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta
       name="description"
-      content="Free customizable hiragana and katakana flashcards in your browser. The Android app is on Google Play with a guided course, flashcards, and a rhythm game."
+      content="Mojigana: Hiragana &amp; Katakana is an Android app with a guided course, flashcards, and a rhythm game. Free browser flashcards are also available."
     />
     <meta
       name="keywords"
-      content="hiragana, katakana, hiragana and katakana, flashcards, free flashcards, hiragana practice, katakana practice, learn hiragana, learn katakana, kana study, Japanese flashcards"
+      content="hiragana, katakana, hiragana and katakana, learn hiragana, learn katakana, guided course, flashcards, rhythm game, Android app, Google Play, free flashcards, kana study, Japanese flashcards"
     />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <title>MojiGana | Free Hiragana &amp; Katakana Flashcards</title>
+    <meta name="theme-color" content="#070b09" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mojigana" />
+    <meta property="og:url" content="https://www.mojigana.com/" />
+    <meta property="og:title" content="Mojigana | Learn Hiragana &amp; Katakana" />
+    <meta
+      property="og:description"
+      content="Mojigana: Hiragana &amp; Katakana is an Android app with a guided course, flashcards, and a rhythm game. Free browser flashcards are also available."
+    />
+    <meta property="og:image" content="https://www.mojigana.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mojigana neon logo with hiragana flashcard and rhythm game screens"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mojigana | Learn Hiragana &amp; Katakana" />
+    <meta
+      name="twitter:description"
+      content="Mojigana: Hiragana &amp; Katakana is an Android app with a guided course, flashcards, and a rhythm game. Free browser flashcards are also available."
+    />
+    <meta name="twitter:image" content="https://www.mojigana.com/og-image.jpg" />
+    <title>Mojigana | Learn Hiragana &amp; Katakana</title>
   </head>
   <body>
     <div id="root">
@@ -65,7 +108,7 @@
           root.replaceChildren();
           var wrap = document.createElement('div');
           wrap.style.cssText =
-            'padding:1.25rem;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;box-sizing:border-box;line-height:1.45';
+            'padding:1.25rem;font-family:system-ui,sans-serif;background:#070b09;color:#e2e8f0;min-height:100vh;box-sizing:border-box;line-height:1.45';
           var h = document.createElement('p');
           h.style.cssText = 'font-weight:700;margin:0 0 0.6rem';
           h.textContent = 'MojiGana could not finish loading.';

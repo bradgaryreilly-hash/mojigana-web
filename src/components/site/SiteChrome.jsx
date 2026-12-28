@@ -1,10 +1,18 @@
-import { useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE_PAGES } from '../../lib/sitePaths';
 import PlayStoreLink from './PlayStoreLink';
 
+const HEADER_NAV = [
+  { href: '/#features', label: 'Features' },
+  SITE_PAGES.flashcards,
+  SITE_PAGES.about,
+  SITE_PAGES.contact,
+];
+
 const FOOTER_NAV = [
   SITE_PAGES.home,
+  SITE_PAGES.flashcards,
   SITE_PAGES.about,
   SITE_PAGES.contact,
   SITE_PAGES.privacy,
@@ -12,6 +20,8 @@ const FOOTER_NAV = [
 ];
 
 const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     const id = 'mojigana-sawarabi';
     if (document.getElementById(id)) return;
@@ -23,60 +33,136 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
     document.head.appendChild(link);
   }, []);
 
-  const shellBg = isDark
-    ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40'
-    : 'bg-gradient-to-br from-cyan-50 via-white to-emerald-50';
-
-  const headerBg = isDark ? 'bg-slate-900/85' : 'bg-white/80';
+  const shellBg = isDark ? 'bg-[#070b09] text-emerald-50' : 'bg-[#f4f7f5] text-slate-900';
+  const headerBg = isDark
+    ? 'bg-[#070b09]/88 border-white/10'
+    : 'bg-[#f4f7f5]/90 border-slate-200';
+  const muted = isDark ? 'text-emerald-100/70' : 'text-slate-600';
+  const linkIdle = isDark
+    ? 'text-emerald-100/75 hover:text-[#7cff6b]'
+    : 'text-slate-600 hover:text-[#0f8a32]';
+  const linkActive = isDark ? 'text-[#7cff6b]' : 'text-[#0f8a32]';
 
   return (
-    <div className="min-h-screen w-full bg-slate-900 flex justify-center selection:bg-emerald-100">
-      <div
-        className={`w-full max-w-xl min-h-[100dvh] relative shadow-2xl flex flex-col transition-colors duration-300 box-border pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] ${shellBg}`}
+    <div className={`flex min-h-screen w-full flex-col ${shellBg}`}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#7cff6b] focus:px-3 focus:py-2 focus:text-[#07110a]"
       >
-        <header
-          className={`sticky top-0 z-20 flex items-center justify-between gap-2 px-3 sm:px-4 py-3 backdrop-blur-md ${headerBg}`}
-        >
+        Skip to content
+      </a>
+      <header
+        className={`sticky top-0 z-30 border-b backdrop-blur-md ${headerBg}`}
+      >
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a
             href={SITE_PAGES.home.path}
-            aria-label="Home"
+            aria-label="Mojigana home"
             aria-current={path === SITE_PAGES.home.path ? 'page' : undefined}
-            className="z-10 shrink-0 rounded-xl active:scale-95 transition-transform"
+            className="flex min-w-0 items-center gap-3 rounded-xl active:scale-95 transition-transform"
           >
             <img
-              src="/mojigana-icon.jpg"
+              src="/brand/mojigana-icon.webp"
               alt=""
               width="40"
               height="40"
               className="h-10 w-10 rounded-xl object-cover"
             />
+            <span className="truncate text-lg font-black tracking-tight sm:text-xl">
+              Mojigana
+            </span>
           </a>
-          <p
-            className={`pointer-events-none absolute left-1/2 -translate-x-1/2 text-2xl font-black tracking-tight ${
-              isDark ? 'text-slate-100' : 'text-slate-800'
-            }`}
-          >
-            MojiGana
-          </p>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className={`p-2 sm:p-3 rounded-full shrink-0 active:scale-95 transition-all ${
-              isDark ? 'text-amber-500' : 'text-black'
-            }`}
-          >
-            {isDark ? <Sun size={24} /> : <Moon size={24} />}
-          </button>
-        </header>
-        <main className="flex-1">{children}</main>
-        <footer className={`px-3 sm:px-4 py-4 ${headerBg}`}>
-          <div className="mb-3 flex justify-center">
-            <PlayStoreLink imgClassName="h-12 w-auto" />
-          </div>
+
           <nav
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5"
-            aria-label="Home, about, contact, privacy, and terms"
+            className="hidden items-center gap-1 md:flex"
+            aria-label="Primary"
+          >
+            {HEADER_NAV.map((item) => {
+              const href = item.href || item.path;
+              const active = item.path ? path === item.path : false;
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`rounded-full px-3 py-2 text-sm font-bold transition-colors ${
+                    active ? linkActive : linkIdle
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-1 sm:gap-2">
+            <div className="hidden sm:block">
+              <PlayStoreLink imgClassName="h-10 w-auto" />
+            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className={`rounded-full p-2.5 active:scale-95 transition-all ${
+                isDark ? 'text-amber-400' : 'text-slate-800'
+              }`}
+            >
+              {isDark ? <Sun size={22} /> : <Moon size={22} />}
+            </button>
+            <button
+              type="button"
+              className="rounded-full p-2.5 md:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <nav
+            id="mobile-nav"
+            className={`border-t px-4 py-3 md:hidden ${
+              isDark ? 'border-white/10' : 'border-slate-200'
+            }`}
+            aria-label="Mobile"
+          >
+            <div className="mx-auto flex max-w-6xl flex-col gap-1">
+              {HEADER_NAV.map((item) => {
+                const href = item.href || item.path;
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    className={`rounded-xl px-3 py-3 text-sm font-bold ${linkIdle}`}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <div className="px-3 py-2 sm:hidden">
+                <PlayStoreLink imgClassName="h-11 w-auto" />
+              </div>
+            </div>
+          </nav>
+        )}
+      </header>
+      <main id="main" className="flex-1">
+        {children}
+      </main>
+      <footer
+        className={`border-t ${
+          isDark ? 'border-white/10 bg-[#070b09]' : 'border-slate-200 bg-[#f4f7f5]'
+        }`}
+      >
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-8 sm:px-6">
+          <PlayStoreLink imgClassName="h-12 w-auto" />
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+            aria-label="Home, flashcards, about, contact, privacy, and terms"
           >
             {FOOTER_NAV.map((item) => {
               const active = path === item.path;
@@ -85,14 +171,8 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
                   key={item.path}
                   href={item.path}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-[10px] sm:text-xs font-bold uppercase tracking-wide whitespace-nowrap px-1 py-0.5 rounded-md transition-colors ${
-                    active
-                      ? isDark
-                        ? 'text-[#2DD4BF]'
-                        : 'text-[#06948E]'
-                      : isDark
-                        ? 'text-slate-400 hover:text-[#2DD4BF] hover:bg-white/[0.06]'
-                        : 'text-slate-600 hover:text-[#06948E] hover:bg-white/40'
+                  className={`text-xs font-bold uppercase tracking-wide ${
+                    active ? linkActive : muted
                   }`}
                 >
                   {item.label}
@@ -100,8 +180,8 @@ const SiteChrome = ({ path, isDark, toggleTheme, children }) => {
               );
             })}
           </nav>
-        </footer>
-      </div>
+        </div>
+      </footer>
     </div>
   );
 };
